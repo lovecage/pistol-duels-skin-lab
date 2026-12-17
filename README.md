@@ -6,31 +6,29 @@ Skin Lab paints Pistol Duels' skins on your gun model before it goes into the ga
 
 1. Download Skin Lab.exe from the release page and open it.
 2. Windows warns the first time, because the exe isn't signed. If it says "The publisher could not be verified", press Run. If it says "Windows protected your PC", press More info, then Run anyway.
-3. The first start downloads about 50 MB. Skin Lab installs itself into your user folder and adds Skin Lab to the Start menu: open it from there after this. Every start checks for an update, so you always paint with the finishes the game has.
+3. The first start downloads about 55 MB. Skin Lab installs itself into your user folder and adds Skin Lab to the Start menu: open it from there after this. Every start checks for an update, so you always paint with the finishes the game has.
 4. Roblox Studio must be installed: the window draws its text with Studio's fonts.
 
-A small Skin Lab window shows what it's doing, and the big window opens beside it. Closing either closes both.
+A small Skin Lab card shows what it's doing while it starts, then the window opens.
 
 ## Your models
 
-- Put each gun in Documents\Skin Lab\models, in its own folder holding one OBJ: models\mygun\mygun.obj. A loose OBJ in the models folder works too. The "Open models folder" button opens it.
-- Your own texture maps go beside the OBJ, named by material: Slide_color.png, Slide_normal.png, Slide_metalness.png, Slide_roughness.png for a material called Slide (PNG, JPG, TGA or BMP). Maps the OBJ's MTL file names (map_Kd, map_Bump or norm, map_Pm, map_Pr) work too.
-- When you save the OBJ or a map again, Skin Lab reads it within a second (the small window says when). Press Reload at the top left of the big window to see it.
+- Press UPLOAD MODEL and pick your OBJ, or drag the OBJ onto the window. Skin Lab reads it from where it is, so export it from Blender to the same file again and the window updates by itself a second later.
+- Your own texture maps go beside the OBJ, named by material: Slide_color.png, Slide_normal.png, Slide_metalness.png, Slide_roughness.png for a material called Slide (PNG, JPG, TGA or BMP). Maps the OBJ's MTL file names (map_Kd, map_Bump or norm, map_Pm, map_Pr) work too. Give a material all four: skins take your normal, metalness and roughness maps, so with one missing they can't paint it.
+- Your models are listed on the left with what the report found. The X removes one from the list (it doesn't delete the file). A model whose file was moved or deleted shows FILE MISSING and the last version Skin Lab read.
 
-## The big window
+## The window
 
-- Gun / Model picks your gun. Gun / Scale resizes it, for a model exported in other units.
-- Paint / Finish, Seed and Wear pick the skin, its pattern seed (1 to 1000) and how worn it is (0 is factory new).
-- Takes skins has a box for each of your materials: tick the ones a skin paints. In the game the rest stay as your own maps.
-- View / Show: both sides, the side seen in first person (Playside), the back, the painted texture square (Texture), or the gun in first-person hands (Rig). Tilt, Turn and Zoom move the camera; Clip picks the animation the Rig view plays.
-- The report on the right lists what Skin Lab found in your model and its UVs. Errors and warnings are things to fix; notes are only worth a look.
-- Untick Profiler at the top to make room.
+- FINISH, at the bottom, opens every skin by gun: pick one.
+- PAINT, on the right: SEED is the pattern seed (1 to 1000; the dice picks one), WEAR how worn it is (0 is factory new), PHASE a Doppler's phase. TAKES SKIN has a switch for each of your materials: switch on the ones a skin paints. It starts with the finish's own (Case Hardened paints the slide alone) when your materials share their names, otherwise with all of them on. In the game the rest stay as your own maps. SCALE resizes your gun, for a model exported in other units.
+- REPORT lists what Skin Lab found in your model and its UVs. Red and orange lines are things to fix; grey ones are only worth a look.
+- MODEL shows your gun: drag to turn it, right-drag to move it, scroll to zoom. TEXTURE shows the painted texture squares. RIG shows the gun in first-person hands; CLIP plays the next animation.
 
 ## Modelling for it
 
-1. Model on top of the reference deagle (Documents\Skin Lab\reference\deagle.obj; the "Open reference deagle" button). Use its axes and its size, one unit per stud: the barrel points along +X, the side seen in first person faces -Z, the top is +Y. Skin patterns are laid along these axes, so a gun turned a few degrees smears them.
+1. Model on top of the reference deagle (Documents\Skin Lab\reference\deagle.obj; the REFERENCE button opens its folder, and GUIDE opens this guide). Use its axes and its size, one unit per stud: the barrel points along +X, the side seen in first person faces -Z, the top is +Y. Skin patterns are laid along these axes, so a gun turned a few degrees smears them.
 2. Put your grip where the deagle's is: the hands hold every pistol the way they hold the deagle.
-3. A material is a texture set. Give each object one material (in Roblox a part takes one), and keep the parts a skin paints (slide, frame) in other materials than the parts that stay bare (rubber grip, sights, magazine). Several objects can share a material if their UVs don't overlap each other.
+3. A material is a part of the gun a skin paints or leaves bare. Give each object one material (in Roblox a part takes one), and keep the parts a skin paints (slide, frame) in other materials than the parts that stay bare (rubber grip, sights, magazine). Several objects can share a material, and several materials can share one texture set: give them the same colour map. Either way, their UVs mustn't overlap each other.
 4. Name the moving parts. An object whose name starts with Bolt rides the slide, Mag the magazine and Hammer the hammer when the gun fires, reloads and is inspected; every other object stays with the frame. The reference deagle's objects are named this way (BoltMain_low, MagazineBase_low).
 5. No more than 20,000 triangles per object (Roblox's limit for one mesh).
 
@@ -51,7 +49,7 @@ Our skins are laid by your gun's 3D shape, not its UV layout, so you don't need 
 ## Bakes
 
 1. For each material, at 1024 x 1024: colour (the plain look), normal (OpenGL, +Y up, tangent space; the only kind Roblox reads), and roughness and metalness as separate greyscale images.
-2. Bake ambient occlusion too, as its own image in the same UVs, not into the colour map: a skin replaces the colour map, so occlusion baked into it is lost wherever a skin goes. No curvature bake is needed.
+2. Bake ambient occlusion too, as its own image in the same UVs, not into the colour map: a skin replaces the colour map, so occlusion baked into it is lost wherever a skin goes. The game darkens dents and grooves under a skin with your AO image (Skin Lab doesn't show that yet). No curvature bake is needed.
 
 ## Sending a gun
 
