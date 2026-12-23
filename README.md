@@ -6,7 +6,7 @@ Skin Lab paints Pistol Duels' skins on your gun model before it goes into the ga
 
 1. Download Skin Lab.exe from the release page and open it.
 2. Windows warns the first time, because the exe isn't signed. If it says "The publisher could not be verified", press Run. If it says "Windows protected your PC", press More info, then Run anyway.
-3. The first start downloads about 55 MB. Skin Lab installs itself into your user folder and adds Skin Lab to the Start menu: open it from there after this. Every start checks for an update, so you always paint with the finishes the game has.
+3. The first start downloads about 75 MB. Skin Lab installs itself into your user folder and adds Skin Lab to the Start menu: open it from there after this. Every start checks for an update, so you always paint with the finishes the game has.
 4. Roblox Studio must be installed: the window draws its text with Studio's fonts.
 
 A small Skin Lab card shows what it's doing while it starts, then the window opens.
@@ -41,9 +41,9 @@ Our skins are laid by your gun's 3D shape, not its UV layout, so you don't need 
 3. No overlapping or mirrored islands on parts that take skins. Where two spots share pixels, the side facing first person keeps them, so the back would copy the front and a sticker would show twice. Overlaps are fine on bare parts that look the same on both sides.
 4. The same texel density (pixels per stud) on every island of a material. Wear scratches tile over the UV square, so a shrunk island gets bigger scratches. The report warns about islands over twice or under half the usual density.
 5. Pack tight and fill as much of the square as you can. A skin is made at a fixed size however much of the square you use, so empty space only costs sharpness.
-6. At 1024 x 1024, leave 16 px between islands and 8 px to the square's edge where you can: far-away guns blend islands that sit too close.
-7. Straighten flat and long islands (slide sides, barrel) and keep them upright and unflipped, with the gun's up as up in UV. Keep each big side, the first-person side most of all, as one island where you can, so a painter can run a design across it.
-8. Hide seams on hard edges, the bottom, the back and under the hand. Split the UVs at hard edges so normal bakes come out clean.
+6. At 1024 x 1024, leave at least 8 px between islands and 4 px to the square's edge. Our skins paint 4 px past every island, which is what keeps bare pixels from blending in on a gun seen from far away. More space than that only costs sharpness.
+7. Straighten flat and long islands (slide sides, barrel) and keep them upright and unflipped, with the gun's up as up in UV, so a straight painted line runs along the pixels instead of stepping across them. Each flat side is one island up to its hard edges, so a painter can run a design across it.
+8. Cut along hard edges (where the shading breaks), every one you can, so normal bakes come out clean there. Where smooth surface needs a cut, put it inside a hole, underneath, at the back or under the hand. Never cut across smooth surface a player sees, not even to make a side one island: raised detail painted over that cut shows a step. A part that is smooth all the way round, like a grip, is one island with its cut out of sight.
 9. Faces nobody sees (inside the grip, under the slide) can get small islands.
 
 ## Bakes
